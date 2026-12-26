@@ -1,9 +1,9 @@
 {
     "windows":  {
-                    "version":  "4.10.4",
-                    "url":  "https://github.com/123456789379/zhongnan-release/releases/download/v4.29.0-win4.10.4/ZhongnanGuanjia-windows-4.10.4.exe",
-                    "sha256":  "b207d994120991003f5699237a0594899239f6e06cfe1ae56f2dbd6479fc0f9e",
-                    "notes":  "1. iPhone 随身版新增「大物实验成绩与课表」：展示总成绩、预习/操作/报告分项成绩与平均分，支持手机端一键远程刷新\n2. 完整保留手机端课表点空白格加课/编辑、冲突课程并排显示与 Tailscale 5G 固定地址自动识别\n3. 完整保留 Apple Liquid Glass 双模式桌面视觉、AI 助手与系统托盘常驻",
+                    "version":  "5.0.0",
+                    "url":  "https://github.com/123456789379/zhongnan-release/releases/download/v4.29.0-win5.0.0/ZhongnanGuanjia-windows-5.0.0.exe",
+                    "sha256":  "dc5b9882f3d9535e3f07a5437314e18cfce04bb2616c850496d6fb8f8e2221d7",
+                    "notes":  "1. 全新 Apple Liquid Glass Pro 全面桌面重构：22px 悬浮毛玻璃侧栏 Dock、18px 悬浮顶栏与三重环境光画布\n2. 首页升级蓝宝石液态玻璃 Hero 横幅 + 智能助手与大物实验速览 Bento 卡片\n3. 周课表升级为 13px 通透彩色毛玻璃卡片，全应用状态徽章升级为玻璃胶囊\n4. 完整保留 iPhone 液态玻璃随身版（含大物实验成绩与课表编辑）、定时打卡与系统托盘常驻",
                     "force":  false
                 },
     "android":  {
