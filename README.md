@@ -1,13 +1,13 @@
 # CSU Guanjia · 中南管家
 
-[![Windows v5.0.0](https://img.shields.io/badge/Windows-v5.0.0-0078D4)](https://github.com/123456789379/CSU-guanjia/releases/tag/v4.29.0-win5.0.0)
-[![Android v4.29.0](https://img.shields.io/badge/Android-v4.29.0-3DDC84)](https://github.com/123456789379/CSU-guanjia/releases/tag/v4.29.0-win4.9.9)
+[![Windows v5.0.0](https://img.shields.io/badge/Windows-v5.0.0-0078D4)](https://github.com/kausio/CSU-guanjia/releases/tag/v4.29.0-win5.0.0)
+[![Android v4.29.0](https://img.shields.io/badge/Android-v4.29.0-3DDC84)](https://github.com/kausio/CSU-guanjia/releases/tag/v4.29.0-win4.9.9)
 [![iPhone 随身版](https://img.shields.io/badge/iPhone-随身网页版-111827)](#iphone-随身版)
 [![Java 17](https://img.shields.io/badge/Java-17-EA2D2E)](#编译与打包)
 
 中南管家是面向中南大学学生的非官方校园工具集，提供 **Windows 电脑版**、**Android 手机版** 与 **iPhone 随身版（内置于电脑端）**。除多账号与定时打卡外，还集成周视图课表、考试安排、畅课作业与课件批量下载、大物实验课表与分项成绩、校园卡、空教室、邮箱、图书借阅与 AI 校园助手。
 
-**[Windows 电脑版 5.0.0](https://github.com/123456789379/CSU-guanjia/releases/download/v4.29.0-win5.0.0/ZhongnanGuanjia-windows-5.0.0.exe)** · **[Android 手机版 4.29.0](https://github.com/123456789379/CSU-guanjia/releases/download/v4.29.0-win4.9.9/ZhongnanGuanjia-android-4.29.0.apk)** · [iPhone 随身版](#iphone-随身版) · [所有版本](https://github.com/123456789379/CSU-guanjia/releases)
+**[Windows 电脑版 5.0.0](https://github.com/kausio/CSU-guanjia/releases/download/v4.29.0-win5.0.0/ZhongnanGuanjia-windows-5.0.0.exe)** · **[Android 手机版 4.29.0](https://github.com/kausio/CSU-guanjia/releases/download/v4.29.0-win4.9.9/ZhongnanGuanjia-android-4.29.0.apk)** · [iPhone 随身版](#iphone-随身版) · [所有版本](https://github.com/kausio/CSU-guanjia/releases)
 
 [快速上手](#快速上手) · [功能清单](#功能清单) · [iPhone 随身版](#iphone-随身版) · [日常排查](#日常排查) · [项目架构](#项目架构) · [编译与打包](#编译与打包) · [数据与隐私](#数据与隐私)
 
@@ -21,8 +21,8 @@
 
 | 发布文件 | 平台 | 说明 | SHA-256（前 16 位） |
 | --- | --- | --- | --- |
-| [ZhongnanGuanjia-windows-5.0.0.exe](https://github.com/123456789379/CSU-guanjia/releases/download/v4.29.0-win5.0.0/ZhongnanGuanjia-windows-5.0.0.exe) | Windows x64 | 单文件免安装，内置精简 JRE（29.7 MB） | `dc5b9882f3d9535e` |
-| [ZhongnanGuanjia-android-4.29.0.apk](https://github.com/123456789379/CSU-guanjia/releases/download/v4.29.0-win4.9.9/ZhongnanGuanjia-android-4.29.0.apk) | Android 7.0+ | 零第三方依赖原生 APK（670 KB） | `aee98f3471b14632` |
+| [ZhongnanGuanjia-windows-5.0.0.exe](https://github.com/kausio/CSU-guanjia/releases/download/v4.29.0-win5.0.0/ZhongnanGuanjia-windows-5.0.0.exe) | Windows x64 | 单文件免安装，内置精简 JRE（29.7 MB） | `dc5b9882f3d9535e` |
+| [ZhongnanGuanjia-android-4.29.0.apk](https://github.com/kausio/CSU-guanjia/releases/download/v4.29.0-win4.9.9/ZhongnanGuanjia-android-4.29.0.apk) | Android 7.0+ | 零第三方依赖原生 APK（670 KB） | `aee98f3471b14632` |
 
 - **Windows 安装**：下载后直接双击运行，无需额外安装 Java。如弹出 SmartScreen「已保护你的电脑」，点击 **「更多信息」→「仍要运行」**。可使用 `Get-FileHash .\ZhongnanGuanjia-windows-5.0.0.exe` 核对校验值。
 - **Android 安装**：下载 APK 点击安装，首次自签名安装允许「未知来源应用」即可；后续新版可直接覆盖升级，不丢失本地数据。
