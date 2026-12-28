@@ -14,11 +14,11 @@
                   "force":  false
               },
     "android":  {
-                    "versionCode":  135,
-                    "versionName":  "4.29.0",
-                    "url":  "https://github.com/kausio/CSU-guanjia/releases/download/v4.29.0-win4.9.9/ZhongnanGuanjia-android-4.29.0.apk",
-                    "sha256":  "aee98f3471b14632d03242e58c5ec01d2c0f22f130c51134385fdc06685a48e3",
-                    "notes":  "1. 全新 Apple Liquid Glass 苹果液态玻璃风格（浅色通透冰蓝 + 深色蓝宝石双模式）\n2. 底部导航升级为悬浮毛玻璃胶囊 + 蓝光折射药丸，25 个页面统一液态环境光画布\n3. 全局卡片、今日课主视觉卡、按钮与 AI 气泡全面升级为高光毛玻璃质感\n4. 启动即静默检查更新（移除 24 小时冷却限制），新版发布后打开即可第一时间收到提示",
+                    "versionCode":  136,
+                    "versionName":  "4.30.0",
+                    "url":  "https://github.com/kausio/CSU-guanjia/releases/download/v5.0.2/ZhongnanGuanjia-android-4.30.0.apk",
+                    "sha256":  "b66a93e8e4f92d34888fa0badd985ab574c611375a559572a8d50b9fbdf8b42d",
+                    "notes":  "1. 新增「课程视频」模块（服务 -\u003e 学习服务），对接智学中南（netclass.csu.edu.cn），统一身份认证自动静默登录无需手动登录\n2. 自动识别当前学期，拉取本学期课程录播并格式化上课时间，支持关键词搜索\n3. 点击任意课程卡片即可一键跳转浏览器观看录播视频\n4. 完整保留 v4.29.0 Apple Liquid Glass 液态玻璃主题与全部功能",
                     "force":  false
                 }
 }
