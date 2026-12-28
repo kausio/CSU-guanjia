@@ -328,8 +328,8 @@ final class DashboardPage extends JPanel implements Scrollable {
         b1.addActionListener(e -> shell.navigate("ai"));
         Ui.FlatButton b2 = Ui.secondary("查大物实验成绩");
         b2.addActionListener(e -> shell.navigate("lab"));
-        Ui.FlatButton b3 = Ui.secondary("查空教室");
-        b3.addActionListener(e -> shell.navigate("classroom"));
+        Ui.FlatButton b3 = Ui.secondary("看本学期课程视频");
+        b3.addActionListener(e -> shell.navigate("videos"));
         chips.add(b1);
         chips.add(b2);
         chips.add(b3);
@@ -520,14 +520,14 @@ final class DashboardPage extends JPanel implements Scrollable {
         close.addActionListener(event -> dialog.dispose());
         footer.add(close);
         dialog.add(footer, BorderLayout.SOUTH);
-        dialog.setSize(540, 480);
+        dialog.setSize(540, 520);
         dialog.setLocationRelativeTo(this);
 
         final Map<String, JLabel> statusLabels = new LinkedHashMap<>();
         String[][] modules = {
                 {"checkin", "打卡状态"}, {"mail", "校园邮箱"}, {"timetable", "课表与校历"},
                 {"exam", "考试安排"}, {"card", "校园卡余额"},
-                {"lms", "畅课作业"}, {"library", "图书借阅"}
+                {"lms", "畅课作业"}, {"videos", "课程视频"}, {"library", "图书借阅"}
         };
         for (String[] module : modules) {
             JPanel row = new JPanel(new BorderLayout(8, 0));
