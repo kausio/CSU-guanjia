@@ -24,7 +24,12 @@ SOURCES_FILE="$BUILD/sources.txt"
 for pkg in "${FEATURE_PKGS[@]}"; do
   dir="$ROOT/app/src/main/java/com/csu/dk/$pkg"
   if [ -d "$dir" ]; then
-    find "$dir" -name '*.java' >> "$SOURCES_FILE"
+    find "$dir" -name '*.java' \
+      ! -name 'JwglImporter.java' \
+      ! -name 'AiClient.java' \
+      ! -name 'AiCommands.java' \
+      ! -name 'AiConfig.java' \
+      ! -name 'AiContext.java' >> "$SOURCES_FILE"
   fi
 done
 find "$ROOT/desktop/src" -name '*.java' >> "$SOURCES_FILE"
