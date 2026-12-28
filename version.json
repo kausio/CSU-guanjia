@@ -1,9 +1,9 @@
 {
     "windows":  {
-                    "version":  "5.0.1",
-                    "url":  "https://github.com/kausio/CSU-guanjia/releases/download/v5.0.1/ZhongnanGuanjia-windows-5.0.1.exe",
-                    "sha256":  "9b9c0480532e42f697c7d1c7d702a00ba1709b75a94b0e49b002ef5c345d452b",
-                    "notes":  "1. 同步内置自动更新源至新仓库 kausio/CSU-guanjia\n2. 同步支持 macOS 跨平台桌面版（.dmg）\n3. 完整保留 v5.0.0 悬浮侧栏、蓝宝石横幅、iPhone 随身版（含大物实验成绩）与定时打卡",
+                    "version":  "5.0.2",
+                    "url":  "https://github.com/kausio/CSU-guanjia/releases/download/v5.0.2/ZhongnanGuanjia-windows-5.0.2.exe",
+                    "sha256":  "61840fc4bd501f444009f613f9b2549c7da0d854fac3e29610435648760348a9",
+                    "notes":  "1. 新增「课程视频」模块，对接智学中南（netclass.csu.edu.cn），自动通过统一身份认证（CAS）静默登录，无需手动登录\n2. 自动识别当前学年学期，拉取本学期所学课程录播并格式化上课时间\n3. 支持按课程筛选与关键词搜索，点击课程标题或「观看视频」即可一键跳转播放\n4. 接入首页「一键登录与同步」，一次同步打卡、邮箱、课表、畅课与课程视频",
                     "force":  false
                 },
     "macos":  {
