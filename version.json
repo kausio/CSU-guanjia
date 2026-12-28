@@ -1,11 +1,18 @@
 {
     "windows":  {
-                    "version":  "5.0.0",
-                    "url":  "https://github.com/kausio/CSU-guanjia/releases/download/v4.29.0-win5.0.0/ZhongnanGuanjia-windows-5.0.0.exe",
-                    "sha256":  "dc5b9882f3d9535e3f07a5437314e18cfce04bb2616c850496d6fb8f8e2221d7",
-                    "notes":  "1. 全新 Apple Liquid Glass Pro 全面桌面重构：22px 悬浮毛玻璃侧栏 Dock、18px 悬浮顶栏与三重环境光画布\n2. 首页升级蓝宝石液态玻璃 Hero 横幅 + 智能助手与大物实验速览 Bento 卡片\n3. 周课表升级为 13px 通透彩色毛玻璃卡片，全应用状态徽章升级为玻璃胶囊\n4. 完整保留 iPhone 液态玻璃随身版（含大物实验成绩与课表编辑）、定时打卡与系统托盘常驻",
+                    "version":  "5.0.1",
+                    "url":  "https://github.com/kausio/CSU-guanjia/releases/download/v5.0.1/ZhongnanGuanjia-windows-5.0.1.exe",
+                    "sha256":  "9b9c0480532e42f697c7d1c7d702a00ba1709b75a94b0e49b002ef5c345d452b",
+                    "notes":  "1. 同步内置自动更新源至新仓库 kausio/CSU-guanjia\n2. 同步支持 macOS 跨平台桌面版（.dmg）\n3. 完整保留 v5.0.0 悬浮侧栏、蓝宝石横幅、iPhone 随身版（含大物实验成绩）与定时打卡",
                     "force":  false
                 },
+    "macos":  {
+                  "version":  "5.0.1",
+                  "url":  "https://github.com/kausio/CSU-guanjia/releases/download/v5.0.1/ZhongnanGuanjia-macOS-x64-5.0.1.dmg",
+                  "sha256":  "d30c48a16782076c23e2157099fe5c194d1507902dd3d5cbeb5c378cac9e6189",
+                  "notes":  "1. 首个 macOS 桌面版（.dmg），内置 JRE 17 运行时与全部 17 个功能模块\n2. 原生适配苹方字体、系统深浅色与 Cmd+K/Cmd+R 快捷键",
+                  "force":  false
+              },
     "android":  {
                     "versionCode":  135,
                     "versionName":  "4.29.0",
