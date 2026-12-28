@@ -18,8 +18,8 @@ import java.util.Map;
 /** 中南管家 · 电脑版 v4.0.0 —— 应用入口。 */
 public final class DesktopApp {
 
-    /** 版本号（新增 macOS 原生适配与 GitHub Actions .dmg 构建 + 同步 kausio/CSU-guanjia 更新源）。 */
-    public static final String VERSION = "5.0.1";
+    /** 版本号（新增「课程视频」模块：对接 bkwsfw.csu.edu.cn/portal/user-center 获取本学期课程录播并一键观看）。 */
+    public static final String VERSION = "5.0.2";
 
     private static DesktopPrefs sharedPrefs;
     private static JFrame frame;
@@ -281,6 +281,11 @@ public final class DesktopApp {
         shell.register("学习管理", new Shell.Page("lms", "畅课与课件", "TronClass 待办作业、课程与课件下载",
                 Ui.Icon.BOOK, lms));
 
+        CourseVideoPage videos = new CourseVideoPage(sharedPrefs);
+        PAGES.put("videos", videos);
+        shell.register("学习管理", new Shell.Page("videos", "课程视频", "智学中南 · 统一身份认证自动登录与本学期课程录播",
+                Ui.Icon.INFO, videos));
+
         LabPage lab = new LabPage(sharedPrefs);
         PAGES.put("lab", lab);
         shell.register("学习管理", new Shell.Page("lab", "大物实验", "实验课表、分项成绩与一键导入课表",
@@ -345,6 +350,22 @@ public final class DesktopApp {
         JComponent tt = PAGES.get("timetable");
         if (tt instanceof TimetablePanel) {
             ((TimetablePanel) tt).focusCurrentWeek();
+        }
+    }
+
+    /** 切换到课程视频页时自动通过统一身份认证登录并同步。 */
+    static void onCourseVideosShown() {
+        JComponent v = PAGES.get("videos");
+        if (v instanceof CourseVideoPage) {
+            ((CourseVideoPage) v).onPageShown();
+        }
+    }
+
+    /** 一键登录同步完课程视频后刷新页面。 */
+    static void refreshCourseVideos() {
+        JComponent v = PAGES.get("videos");
+        if (v instanceof CourseVideoPage) {
+            ((CourseVideoPage) v).render();
         }
     }
 
