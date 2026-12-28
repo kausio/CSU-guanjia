@@ -554,6 +554,80 @@ final class BrowserCookieGrabber {
         return extractJsessionId(readCookieJson(http, wsUrl));
     }
 
+    /** CDP WebSocket：Runtime.evaluate 执行单条 JS 表达式并返回字符串结果。 */
+    static String evalJs(HttpClient http, String wsUrl, String expression) {
+        java.util.concurrent.CompletableFuture<String> result =
+                new java.util.concurrent.CompletableFuture<>();
+        try {
+            java.net.http.WebSocket socket = http.newWebSocketBuilder()
+                    .connectTimeout(Duration.ofSeconds(5))
+                    .buildAsync(java.net.URI.create(wsUrl), new java.net.http.WebSocket.Listener() {
+                        private final StringBuilder buffer = new StringBuilder();
+
+                        @Override
+                        public java.util.concurrent.CompletionStage<?> onText(
+                                java.net.http.WebSocket webSocket, CharSequence data, boolean last) {
+                            buffer.append(data);
+                            if (last) {
+                                String message = buffer.toString();
+                                buffer.setLength(0);
+                                if (message.contains("\"id\":2")) {
+                                    if (!result.isDone()) {
+                                        result.complete(message);
+                                    }
+                                }
+                            }
+                            webSocket.request(1);
+                            return null;
+                        }
+
+                        @Override
+                        public void onError(java.net.http.WebSocket webSocket, Throwable error) {
+                            if (!result.isDone()) {
+                                result.complete("");
+                            }
+                        }
+                    }).get(6, TimeUnit.SECONDS);
+
+            socket.sendText("{\"id\":1,\"method\":\"Runtime.enable\"}", true);
+            JSONObject params = new JSONObject();
+            params.put("expression", expression);
+            params.put("returnByValue", true);
+            JSONObject req = new JSONObject();
+            req.put("id", 2);
+            req.put("method", "Runtime.evaluate");
+            req.put("params", params);
+            socket.sendText(req.toString(), true);
+
+            String raw;
+            try {
+                raw = result.get(6, TimeUnit.SECONDS);
+            } catch (Exception error) {
+                raw = "";
+            }
+            try {
+                socket.sendClose(java.net.http.WebSocket.NORMAL_CLOSURE, "bye");
+            } catch (Exception ignored) {
+            }
+            if (raw == null || raw.isEmpty()) {
+                return "";
+            }
+            JSONObject root = new JSONObject(raw);
+            JSONObject resObj = root.optJSONObject("result");
+            if (resObj == null) {
+                return "";
+            }
+            JSONObject inner = resObj.optJSONObject("result");
+            if (inner == null) {
+                return "";
+            }
+            Object val = inner.opt("value");
+            return val == null ? "" : String.valueOf(val);
+        } catch (Exception error) {
+            return "";
+        }
+    }
+
     /** 通过 CDP 拉取全部 Cookie 的原始 JSON 响应。 */
     static String readCookieJson(HttpClient http, String wsUrl) {
         return readRaw(http, wsUrl);
