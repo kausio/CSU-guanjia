@@ -1,0 +1,45 @@
+name: Build macOS DMG
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version number (e.g. 5.0.1)'
+        required: true
+        default: '5.0.1'
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-14
+            arch: arm64
+          - os: macos-13
+            arch: x64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Temurin JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Build macOS DMG (${{ matrix.arch }})
+        run: |
+          VER="${{ github.event.inputs.version || '5.0.1' }}"
+          chmod +x tools/build_macos.sh
+          bash tools/build_macos.sh "$VER" "${{ matrix.arch }}"
+
+      - name: Upload DMG artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ZhongnanGuanjia-macOS-${{ matrix.arch }}
+          path: desktop/build-macos/dist/*.dmg*
