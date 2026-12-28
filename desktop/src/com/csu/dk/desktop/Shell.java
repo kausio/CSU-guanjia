@@ -180,6 +180,8 @@ final class Shell extends JPanel {
         currentId = pageId;
         if ("timetable".equals(pageId)) {
             DesktopApp.focusTimetableCurrentWeek();
+        } else if ("videos".equals(pageId)) {
+            DesktopApp.onCourseVideosShown();
         }
         content.showPage(pageId);
         topTitle.setText(page.title);
