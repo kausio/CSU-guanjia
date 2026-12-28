@@ -43,7 +43,7 @@ final class LoginCenter {
     static void runAll(final DesktopPrefs prefs, final Callback callback) {
         Thread worker = new Thread(() -> {
             int ok = 0;
-            int total = 7;
+            int total = 8;
 
             // 连点保护：60 秒内只真正执行一次，避免短时间内多次 CAS 登录被学校风控
             long lastRun = parseLongSafe(prefs.get("login.lastSuccess", "0"));
@@ -55,7 +55,7 @@ final class LoginCenter {
                 String[][] skipModules = {
                         {"checkin", "打卡状态"}, {"mail", "校园邮箱"}, {"timetable", "课表与校历"},
                         {"exam", "考试安排"}, {"card", "校园卡余额"},
-                        {"lms", "畅课作业"}, {"library", "图书借阅"}
+                        {"lms", "畅课作业"}, {"videos", "课程视频"}, {"library", "图书借阅"}
                 };
                 for (String[] module : skipModules) {
                     emit(callback, new Step(module[0], module[1], false, "冷却中", message));
@@ -105,6 +105,12 @@ final class LoginCenter {
                 ok++;
             }
             emit(callback, lms);
+
+            Step videos = syncVideos(prefs);
+            if (videos.ok) {
+                ok++;
+            }
+            emit(callback, videos);
 
             Step library = checkLibrary(prefs);
             if (library.ok) {
@@ -418,6 +424,36 @@ final class LoginCenter {
         }
     }
 
+
+    /** 课程视频：通过统一身份认证自动登录智学中南并拉取本学期录播。 */
+    private static Step syncVideos(DesktopPrefs prefs) {
+        try {
+            String[] account = resolveAccount(prefs);
+            if (account == null) {
+                return new Step("videos", "课程视频", false, "需账号",
+                        "请先在打卡页添加账号并保存密码");
+            }
+            if (!com.csu.dk.core.CasGuard.canAttempt(account[0])) {
+                int cached = CourseVideoClient.fromJsonArray(prefs.get(CourseVideoClient.KEY_LIST, "")).size();
+                if (cached > 0) {
+                    return new Step("videos", "课程视频", true, "缓存可用",
+                            "已有 " + cached + " 门本学期课程录播");
+                }
+                return new Step("videos", "课程视频", false, "冷却中", "统一身份认证频控保护中，稍后自动同步");
+            }
+            waitForCasSlot(prefs);
+            CourseVideoClient.SyncResult res = CourseVideoClient.syncWithAutoLogin(prefs, account[0], account[1]);
+            javax.swing.SwingUtilities.invokeLater(DesktopApp::refreshCourseVideos);
+            return new Step("videos", "课程视频", true, "已同步", res.note);
+        } catch (Throwable error) {
+            int cached = CourseVideoClient.fromJsonArray(prefs.get(CourseVideoClient.KEY_LIST, "")).size();
+            if (cached > 0) {
+                return new Step("videos", "课程视频", true, "缓存可用",
+                        "同步异常，已保留 " + cached + " 门课程缓存");
+            }
+            return new Step("videos", "课程视频", false, "异常", CheckinService.describe(error));
+        }
+    }
 
     private static Step checkLibrary(DesktopPrefs prefs) {
         String auth = prefs.getSecret("library.auth");
