@@ -1,7 +1,7 @@
 {
     "windows":  {
                     "version":  "5.0.0",
-                    "url":  "https://github.com/123456789379/zhongnan-release/releases/download/v4.29.0-win5.0.0/ZhongnanGuanjia-windows-5.0.0.exe",
+                    "url":  "https://github.com/123456789379/CSU-guanjia/releases/download/v4.29.0-win5.0.0/ZhongnanGuanjia-windows-5.0.0.exe",
                     "sha256":  "dc5b9882f3d9535e3f07a5437314e18cfce04bb2616c850496d6fb8f8e2221d7",
                     "notes":  "1. 全新 Apple Liquid Glass Pro 全面桌面重构：22px 悬浮毛玻璃侧栏 Dock、18px 悬浮顶栏与三重环境光画布\n2. 首页升级蓝宝石液态玻璃 Hero 横幅 + 智能助手与大物实验速览 Bento 卡片\n3. 周课表升级为 13px 通透彩色毛玻璃卡片，全应用状态徽章升级为玻璃胶囊\n4. 完整保留 iPhone 液态玻璃随身版（含大物实验成绩与课表编辑）、定时打卡与系统托盘常驻",
                     "force":  false
@@ -9,7 +9,7 @@
     "android":  {
                     "versionCode":  135,
                     "versionName":  "4.29.0",
-                    "url":  "https://github.com/123456789379/zhongnan-release/releases/download/v4.29.0-win4.9.9/ZhongnanGuanjia-android-4.29.0.apk",
+                    "url":  "https://github.com/123456789379/CSU-guanjia/releases/download/v4.29.0-win4.9.9/ZhongnanGuanjia-android-4.29.0.apk",
                     "sha256":  "aee98f3471b14632d03242e58c5ec01d2c0f22f130c51134385fdc06685a48e3",
                     "notes":  "1. 全新 Apple Liquid Glass 苹果液态玻璃风格（浅色通透冰蓝 + 深色蓝宝石双模式）\n2. 底部导航升级为悬浮毛玻璃胶囊 + 蓝光折射药丸，25 个页面统一液态环境光画布\n3. 全局卡片、今日课主视觉卡、按钮与 AI 气泡全面升级为高光毛玻璃质感\n4. 启动即静默检查更新（移除 24 小时冷却限制），新版发布后打开即可第一时间收到提示",
                     "force":  false
