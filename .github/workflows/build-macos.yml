@@ -34,7 +34,12 @@ jobs:
 
       - name: Build macOS DMG (${{ matrix.arch }})
         run: |
-          VER="${{ github.event.inputs.version || '5.0.1' }}"
+          if [ -n "${{ github.event.inputs.version }}" ]; then
+            VER="${{ github.event.inputs.version }}"
+          else
+            VER="${GITHUB_REF_NAME#v}"
+          fi
+          echo "building version $VER"
           chmod +x tools/build_macos.sh
           bash tools/build_macos.sh "$VER" "${{ matrix.arch }}"
 

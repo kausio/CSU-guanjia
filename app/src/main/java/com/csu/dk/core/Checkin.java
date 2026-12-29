@@ -69,6 +69,11 @@ public final class Checkin {
 
     public static final double JITTER_METERS = 30.0;
     public static final int JITTER_ATTEMPTS = 2;
+    /** 新协议兜底参数：定位精度（米）。 */
+    public static final double TICKET_ACCURACY = 20.0;
+    /** 新协议兜底参数：定位来源（对应 H5 的 locationSource）。 */
+    public static final String TICKET_DWLY = "h5";
+    private static final long NO_SERVER_OFFSET = Long.MIN_VALUE;
     /** 复核延时（秒）；测试可替换为 {0} 以加速。 */
     public static int[] VERIFY_DELAYS = {0, 2, 5};
     public static final String OTHER_DEFAULT_DKDZ = "长沙市";
@@ -96,10 +101,12 @@ public final class Checkin {
 
         JSONObject response = new JSONObject();
         String code = "";
+        long statusObservedAt = 0L;
         for (int attempt = 0; attempt < 2; attempt++) {
             QueryResult queried = queryStatus(api, dklb, current);
             response = queried.response;
             dklb = queried.dklb;
+            statusObservedAt = queried.observedAt;
             code = Json.str(response.opt("code"));
             if (BUSINESS_CODES.contains(code)) {
                 break;
@@ -137,6 +144,12 @@ public final class Checkin {
         JSONObject data = response.optJSONObject("data");
         if (data == null) {
             data = new JSONObject();
+        }
+        // 服务器时间偏移：状态接口返回的 fwqsj 是服务器当前毫秒时间戳。
+        long serverOffset = NO_SERVER_OFFSET;
+        Double fwqsj = Json.toDouble(data.opt("fwqsj"));
+        if (fwqsj != null && fwqsj.doubleValue() > 0 && statusObservedAt > 0) {
+            serverOffset = fwqsj.longValue() - statusObservedAt;
         }
         String window = Json.str(data.opt("dksjfw"));
         if (window.isEmpty()) {
@@ -207,7 +220,7 @@ public final class Checkin {
             if (name.isEmpty()) {
                 name = OTHER_DEFAULT_DKDZ;
             }
-            return new Result(submitAt(api, data, dklb, target, name, window), current);
+            return new Result(submitAt(api, data, dklb, target, name, window, serverOffset), current);
         }
 
         double[] cached = coordsFrom(current);
@@ -268,16 +281,19 @@ public final class Checkin {
         if (name.isEmpty()) {
             name = Json.str(current.opt("dkdz"));
         }
-        return new Result(submitAt(api, data, dklb, target, name, window), current);
+        return new Result(submitAt(api, data, dklb, target, name, window, serverOffset), current);
     }
 
     private static final class QueryResult {
         final JSONObject response;
         final String dklb;
+        /** 收到该响应的本机时刻（毫秒），用于对齐服务器时间 fwqsj。 */
+        final long observedAt;
 
-        QueryResult(JSONObject response, String dklb) {
+        QueryResult(JSONObject response, String dklb, long observedAt) {
             this.response = response == null ? new JSONObject() : response;
             this.dklb = dklb;
+            this.observedAt = observedAt;
         }
     }
 
@@ -358,12 +374,13 @@ public final class Checkin {
     private static QueryResult queryStatus(ZhxgApi client, String dklb, JSONObject state)
             throws IOException {
         JSONObject response = client.dkStatus(dklb);
+        long observedAt = System.currentTimeMillis();
         if (response == null) {
             response = new JSONObject();
         }
         String code = Json.str(response.opt("code"));
         if (AUTH_CODES.contains(code)) {
-            return new QueryResult(response, dklb);
+            return new QueryResult(response, dklb, observedAt);
         }
         JSONObject data = response.optJSONObject("data");
         if (data == null) {
@@ -376,20 +393,22 @@ public final class Checkin {
         String expected = lx.isEmpty() ? dklb : dklbForType(lx);
         if (!expected.equals(dklb)) {
             JSONObject switched = client.dkStatus(expected);
-            return new QueryResult(switched, expected);
+            long switchedAt = System.currentTimeMillis();
+            return new QueryResult(switched, expected, switchedAt);
         }
         if (!BUSINESS_CODES.contains(code)) {
             String alternate = "PA".equals(dklb) ? "LX" : "PA";
             JSONObject fallback = client.dkStatus(alternate);
+            long fallbackAt = System.currentTimeMillis();
             if (fallback == null) {
                 fallback = new JSONObject();
             }
             String fallbackCode = Json.str(fallback.opt("code"));
             if (BUSINESS_CODES.contains(fallbackCode) || AUTH_CODES.contains(fallbackCode)) {
-                return new QueryResult(fallback, alternate);
+                return new QueryResult(fallback, alternate, fallbackAt);
             }
         }
-        return new QueryResult(response, dklb);
+        return new QueryResult(response, dklb, observedAt);
     }
 
     private static boolean outsideWindow(JSONObject data) {
@@ -513,10 +532,23 @@ public final class Checkin {
     }
 
     private static Outcome submitAt(ZhxgApi client, JSONObject data, String dklb,
-                                    double[] coord, String name, String window)
+                                    double[] coord, String name, String window, long serverOffset)
             throws IOException {
+        // 2026-12 学校新协议：提交时必须回带状态接口下发的一次性 dkNonce，
+        // 并用 fwqsj 对齐服务器时间后给出定位时间戳 dwsj；缺 dkNonce 会返回
+        // 「请刷新页面后重新打卡」。
+        JSONObject ticket = new JSONObject();
+        String nonce = Json.str(data.opt("dkNonce"));
+        if (!nonce.isEmpty()) {
+            Json.put(ticket, "dkNonce", nonce);
+        }
+        if (serverOffset != NO_SERVER_OFFSET) {
+            Json.put(ticket, "dwsj", System.currentTimeMillis() + serverOffset);
+        }
+        Json.put(ticket, "accuracy", TICKET_ACCURACY);
+        Json.put(ticket, "dwly", TICKET_DWLY);
         JSONObject result = client.submitDk(coord[0], coord[1],
-                Json.str(data.opt("dkbc")), name == null ? "" : name);
+                Json.str(data.opt("dkbc")), name == null ? "" : name, ticket);
         if (result == null) {
             result = new JSONObject();
         }

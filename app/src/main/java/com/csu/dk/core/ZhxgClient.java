@@ -116,13 +116,42 @@ public class ZhxgClient implements ZhxgApi {
         return post("/qxj-padkglxx/jcqqwzsjsfndk", payload);
     }
 
-    @Override
+    /** 旧调用入口：不带新协议票据字段。 */
     public JSONObject submitDk(double jd, double wd, String dkbc, String dkdz) throws IOException {
+        return submitDk(jd, wd, dkbc, dkdz, null);
+    }
+
+    @Override
+    public JSONObject submitDk(double jd, double wd, String dkbc, String dkdz, JSONObject ticket)
+            throws IOException {
         JSONObject payload = new JSONObject();
         Json.put(payload, "jd", jd);
         Json.put(payload, "wd", wd);
         Json.put(payload, "dkbc", dkbc == null ? "" : dkbc);
         Json.put(payload, "dkdz", dkdz == null ? "" : dkdz);
+        if (ticket != null) {
+            // 2026-12 起学校新增字段：一次性 dkNonce + 服务器时间校准的定位时间戳 dwsj 等。
+            String nonce = Json.str(ticket.opt("dkNonce"));
+            if (!nonce.isEmpty()) {
+                Json.put(payload, "dkNonce", nonce);
+            }
+            long dwsj = ticket.optLong("dwsj", 0L);
+            if (dwsj > 0L) {
+                Json.put(payload, "dwsj", dwsj);
+            }
+            Double accuracy = Json.toDouble(ticket.opt("accuracy"));
+            if (accuracy != null) {
+                Json.put(payload, "accuracy", accuracy);
+            }
+            String dwly = Json.str(ticket.opt("dwly"));
+            if (!dwly.isEmpty()) {
+                Json.put(payload, "dwly", dwly);
+            }
+            String wxCode = Json.str(ticket.opt("wxCode"));
+            if (!wxCode.isEmpty()) {
+                Json.put(payload, "wxCode", wxCode);
+            }
+        }
         Json.put(payload, "smsy", "");
         Json.put(payload, "smfj", "");
         Json.put(payload, "sfwcdk", 0);
