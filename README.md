@@ -1,14 +1,14 @@
 # CSU Guanjia · 中南管家
 
-[![Windows v5.1.0](https://img.shields.io/badge/Windows-v5.1.0-0078D4)](https://github.com/kausio/CSU-guanjia/releases/tag/v5.1.0)
-[![macOS v5.1.0](https://img.shields.io/badge/macOS-v5.1.0-24292f)](https://github.com/kausio/CSU-guanjia/releases/tag/v5.1.0)
-[![Android v4.31.0](https://img.shields.io/badge/Android-v4.31.0-3DDC84)](https://github.com/kausio/CSU-guanjia/releases/tag/v5.1.0)
+[![Windows v5.0.1](https://img.shields.io/badge/Windows-v5.0.1-0078D4)](https://github.com/kausio/CSU-guanjia/releases/tag/v5.0.1)
+[![macOS v5.0.1](https://img.shields.io/badge/macOS-v5.0.1-24292f)](https://github.com/kausio/CSU-guanjia/releases/tag/v5.0.1)
+[![Android v4.29.0](https://img.shields.io/badge/Android-v4.29.0-3DDC84)](https://github.com/kausio/CSU-guanjia/releases/tag/v4.29.0-win4.9.9)
 [![iPhone 随身版](https://img.shields.io/badge/iPhone-随身网页版-111827)](#iphone-随身版)
 [![Java 17](https://img.shields.io/badge/Java-17-EA2D2E)](#编译与打包)
 
 中南管家是面向中南大学学生的非官方校园工具集，提供 **Windows 电脑版**、**macOS 桌面版**、**Android 手机版** 与 **iPhone 随身版（内置于电脑端）**。除多账号与定时打卡外，还集成周视图课表、考试安排、畅课作业与课件批量下载、大物实验课表与分项成绩、校园卡、空教室、邮箱、图书借阅与 AI 校园助手。
 
-**[Windows 电脑版 5.1.0](https://github.com/kausio/CSU-guanjia/releases/download/v5.1.0/ZhongnanGuanjia-windows-5.1.0.exe)** · **[macOS 桌面版 5.1.0](https://github.com/kausio/CSU-guanjia/releases/download/v5.1.0/ZhongnanGuanjia-macOS-x64-5.1.0.dmg)** · **[Android 手机版 4.31.0](https://github.com/kausio/CSU-guanjia/releases/download/v5.1.0/ZhongnanGuanjia-android-4.31.0.apk)** · [iPhone 随身版](#iphone-随身版) · [所有版本](https://github.com/kausio/CSU-guanjia/releases)
+**[Windows 电脑版 5.0.1](https://github.com/kausio/CSU-guanjia/releases/download/v5.0.1/ZhongnanGuanjia-windows-5.0.1.exe)** · **[macOS 桌面版 5.0.1](https://github.com/kausio/CSU-guanjia/releases/download/v5.0.1/ZhongnanGuanjia-macOS-x64-5.0.1.dmg)** · **[Android 手机版 4.29.0](https://github.com/kausio/CSU-guanjia/releases/download/v4.29.0-win4.9.9/ZhongnanGuanjia-android-4.29.0.apk)** · [iPhone 随身版](#iphone-随身版) · [所有版本](https://github.com/kausio/CSU-guanjia/releases)
 
 [快速上手](#快速上手) · [功能清单](#功能清单) · [iPhone 随身版](#iphone-随身版) · [日常排查](#日常排查) · [项目架构](#项目架构) · [编译与打包](#编译与打包) · [数据与隐私](#数据与隐私)
 
@@ -22,14 +22,14 @@
 
 | 发布文件 | 平台 | 说明 | SHA-256（前 16 位） |
 | --- | --- | --- | --- |
-| [ZhongnanGuanjia-windows-5.1.0.exe](https://github.com/kausio/CSU-guanjia/releases/download/v5.1.0/ZhongnanGuanjia-windows-5.1.0.exe) | Windows x64 | 单文件免安装，内置精简 JRE（29.7 MB） | `33f549c660c2af60` |
-| [ZhongnanGuanjia-macOS-x64-5.1.0.dmg](https://github.com/kausio/CSU-guanjia/releases/download/v5.1.0/ZhongnanGuanjia-macOS-x64-5.1.0.dmg) | macOS（Intel / Apple Silicon Rosetta 2） | 磁盘映像，内置精简 JRE 17（32.3 MB） | `545c22a189b1c289` |
-| [ZhongnanGuanjia-android-4.31.0.apk](https://github.com/kausio/CSU-guanjia/releases/download/v5.1.0/ZhongnanGuanjia-android-4.31.0.apk) | Android 7.0+ | 零第三方依赖原生 APK（681 KB） | `1e374665c61c4e91` |
+| [ZhongnanGuanjia-windows-5.0.1.exe](https://github.com/kausio/CSU-guanjia/releases/download/v5.0.1/ZhongnanGuanjia-windows-5.0.1.exe) | Windows x64 | 单文件免安装，内置精简 JRE（29.7 MB） | `9b9c0480532e42f6` |
+| [ZhongnanGuanjia-macOS-x64-5.0.1.dmg](https://github.com/kausio/CSU-guanjia/releases/download/v5.0.1/ZhongnanGuanjia-macOS-x64-5.0.1.dmg) | macOS（Intel / Apple Silicon Rosetta 2） | 磁盘映像，内置精简 JRE 17（32.3 MB） | `d30c48a16782076c` |
+| [ZhongnanGuanjia-android-4.29.0.apk](https://github.com/kausio/CSU-guanjia/releases/download/v4.29.0-win4.9.9/ZhongnanGuanjia-android-4.29.0.apk) | Android 7.0+ | 零第三方依赖原生 APK（670 KB） | `aee98f3471b14632` |
 
-- **Windows 安装**：下载后直接双击运行，无需额外安装 Java。如弹出 SmartScreen「已保护你的电脑」，点击 **「更多信息」→「仍要运行」**。可使用 `Get-FileHash .\ZhongnanGuanjia-windows-5.1.0.exe` 核对校验值。
+- **Windows 安装**：下载后直接双击运行，无需额外安装 Java。如弹出 SmartScreen「已保护你的电脑」，点击 **「更多信息」→「仍要运行」**。可使用 `Get-FileHash .\ZhongnanGuanjia-windows-5.0.1.exe` 核对校验值。
 - **macOS 安装**：打开 `.dmg` 将 **ZhongnanGuanjia** 拖入「应用程序」后启动。因未经过 Apple 开发者公证，首次打开若提示无法验证开发者，请在 **「系统设置 → 隐私与安全性」** 中点击「仍要打开」；Apple Silicon（M1–M4）Mac 首次运行时如提示安装 Rosetta 2，按系统引导确认即可。
 - **Android 安装**：下载 APK 点击安装，首次自签名安装允许「未知来源应用」即可；后续新版可直接覆盖升级，不丢失本地数据。
-- **自动更新**：电脑版与安卓版每次启动均会静默检查 `version.json`，发现新版时弹窗提醒，支持一键下载替换。
+- **自动更新**：电脑版与安卓版 `4.29.0+` 每次启动均会静默检查 `version.json`，发现新版时弹窗提醒，支持一键下载替换。
 
 ### 第一次使用
 
