@@ -19,7 +19,7 @@ import java.util.Map;
 public final class DesktopApp {
 
     /** 版本号（新增「课程视频」模块：对接 bkwsfw.csu.edu.cn/portal/user-center 获取本学期课程录播并一键观看）。 */
-    public static final String VERSION = "5.0.2";
+    public static final String VERSION = "5.1.0";
 
     private static DesktopPrefs sharedPrefs;
     private static JFrame frame;
