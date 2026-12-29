@@ -17,8 +17,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: macos-latest
-            arch: arm64
+          # GitHub-hosted arm64 runner 排队不可用；x64 DMG 可在 Apple Silicon 经 Rosetta 2 运行
           - os: macos-15-intel
             arch: x64
     runs-on: ${{ matrix.os }}
