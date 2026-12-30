@@ -9,7 +9,7 @@
     "macos": {
         "version": "5.2.0",
         "url": "https://github.com/kausio/CSU-guanjia/releases/download/v5.2.0/ZhongnanGuanjia-macOS-x64-5.2.0.dmg",
-        "sha256": "__MACOS_SHA256__",
+        "sha256": "ed3a9ff57dd25413495511c254f4af7cf9f7afa7f4658e91143fd737096c8a68",
         "notes": "1. 新增「体测成绩」查询：学号直连 CSU 课外体育平台（run.csu.edu.cn），查看体测总评、各项成绩等级与得分、体测明细、课外锻炼计划成绩与跑步证书\n2. Windows、macOS、Android 三端同步支持\n3. macOS 桌面版 5.2.0（Intel x64；Apple Silicon 可通过 Rosetta 2 运行）",
         "force": false
     },

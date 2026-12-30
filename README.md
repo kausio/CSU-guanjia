@@ -23,7 +23,7 @@
 | 发布文件 | 平台 | 说明 | SHA-256（前 16 位） |
 | --- | --- | --- | --- |
 | [ZhongnanGuanjia-windows-5.2.0.exe](https://github.com/kausio/CSU-guanjia/releases/download/v5.2.0/ZhongnanGuanjia-windows-5.2.0.exe) | Windows x64 | 单文件免安装，内置精简 JRE（29.7 MB） | `695b549fb5eb131f` |
-| [ZhongnanGuanjia-macOS-x64-5.2.0.dmg](https://github.com/kausio/CSU-guanjia/releases/download/v5.2.0/ZhongnanGuanjia-macOS-x64-5.2.0.dmg) | macOS（Intel / Apple Silicon Rosetta 2） | 磁盘映像，内置精简 JRE 17（32 MB） | `__MAC_SHA16__` |
+| [ZhongnanGuanjia-macOS-x64-5.2.0.dmg](https://github.com/kausio/CSU-guanjia/releases/download/v5.2.0/ZhongnanGuanjia-macOS-x64-5.2.0.dmg) | macOS（Intel / Apple Silicon Rosetta 2） | 磁盘映像，内置精简 JRE 17（32.4 MB） | `ed3a9ff57dd25413` |
 | [ZhongnanGuanjia-android-4.32.0.apk](https://github.com/kausio/CSU-guanjia/releases/download/v5.2.0/ZhongnanGuanjia-android-4.32.0.apk) | Android 7.0+ | 零第三方依赖原生 APK（690 KB） | `4cd6a29a70f8cbe4` |
 
 - **Windows 安装**：下载后直接双击运行，无需额外安装 Java。如弹出 SmartScreen「已保护你的电脑」，点击 **「更多信息」→「仍要运行」**。可使用 `Get-FileHash .\ZhongnanGuanjia-windows-5.2.0.exe` 核对校验值。
