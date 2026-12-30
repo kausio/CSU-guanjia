@@ -2,13 +2,13 @@
 
 [![Windows v5.1.0](https://img.shields.io/badge/Windows-v5.2.0-0078D4)](https://github.com/kausio/CSU-guanjia/releases/tag/v5.2.0)
 [![macOS v5.1.0](https://img.shields.io/badge/macOS-v5.2.0-24292f)](https://github.com/kausio/CSU-guanjia/releases/tag/v5.2.0)
-[![Android v4.31.0](https://img.shields.io/badge/Android-v4.32.0-3DDC84)](https://github.com/kausio/CSU-guanjia/releases/tag/v5.2.0)
+[![Android v4.31.0](https://img.shields.io/badge/Android-v4.33.0-3DDC84)](https://github.com/kausio/CSU-guanjia/releases/tag/v4.33.0)
 [![iPhone 随身版](https://img.shields.io/badge/iPhone-随身网页版-111827)](#iphone-随身版)
 [![Java 17](https://img.shields.io/badge/Java-17-EA2D2E)](#编译与打包)
 
 中南管家是面向中南大学学生的非官方校园工具集，提供 **Windows 电脑版**、**macOS 桌面版**、**Android 手机版** 与 **iPhone 随身版（内置于电脑端）**。除多账号与定时打卡外，还集成周视图课表、考试安排、畅课作业与课件批量下载、大物实验课表与分项成绩、体测成绩查询（CSU 课外体育）、校园卡、空教室、邮箱、图书借阅与 AI 校园助手。
 
-**[Windows 电脑版 5.2.0](https://github.com/kausio/CSU-guanjia/releases/download/v5.2.0/ZhongnanGuanjia-windows-5.2.0.exe)** · **[macOS 桌面版 5.2.0](https://github.com/kausio/CSU-guanjia/releases/download/v5.2.0/ZhongnanGuanjia-macOS-x64-5.2.0.dmg)** · **[Android 手机版 4.32.0](https://github.com/kausio/CSU-guanjia/releases/download/v5.2.0/ZhongnanGuanjia-android-4.32.0.apk)** · [iPhone 随身版](#iphone-随身版) · [所有版本](https://github.com/kausio/CSU-guanjia/releases)
+**[Windows 电脑版 5.2.0](https://github.com/kausio/CSU-guanjia/releases/download/v5.2.0/ZhongnanGuanjia-windows-5.2.0.exe)** · **[macOS 桌面版 5.2.0](https://github.com/kausio/CSU-guanjia/releases/download/v5.2.0/ZhongnanGuanjia-macOS-x64-5.2.0.dmg)** · **[Android 手机版 4.33.0](https://github.com/kausio/CSU-guanjia/releases/download/v4.33.0/ZhongnanGuanjia-android-4.33.0.apk)** · [iPhone 随身版](#iphone-随身版) · [所有版本](https://github.com/kausio/CSU-guanjia/releases)
 
 [快速上手](#快速上手) · [功能清单](#功能清单) · [iPhone 随身版](#iphone-随身版) · [日常排查](#日常排查) · [项目架构](#项目架构) · [编译与打包](#编译与打包) · [数据与隐私](#数据与隐私)
 
@@ -24,7 +24,7 @@
 | --- | --- | --- | --- |
 | [ZhongnanGuanjia-windows-5.2.0.exe](https://github.com/kausio/CSU-guanjia/releases/download/v5.2.0/ZhongnanGuanjia-windows-5.2.0.exe) | Windows x64 | 单文件免安装，内置精简 JRE（29.7 MB） | `695b549fb5eb131f` |
 | [ZhongnanGuanjia-macOS-x64-5.2.0.dmg](https://github.com/kausio/CSU-guanjia/releases/download/v5.2.0/ZhongnanGuanjia-macOS-x64-5.2.0.dmg) | macOS（Intel / Apple Silicon Rosetta 2） | 磁盘映像，内置精简 JRE 17（32.4 MB） | `ed3a9ff57dd25413` |
-| [ZhongnanGuanjia-android-4.32.0.apk](https://github.com/kausio/CSU-guanjia/releases/download/v5.2.0/ZhongnanGuanjia-android-4.32.0.apk) | Android 7.0+ | 零第三方依赖原生 APK（690 KB） | `4cd6a29a70f8cbe4` |
+| [ZhongnanGuanjia-android-4.33.0.apk](https://github.com/kausio/CSU-guanjia/releases/download/v4.33.0/ZhongnanGuanjia-android-4.33.0.apk) | Android 7.0+ | 零第三方依赖原生 APK（692 KB） | `491d609e319df468` |
 
 - **Windows 安装**：下载后直接双击运行，无需额外安装 Java。如弹出 SmartScreen「已保护你的电脑」，点击 **「更多信息」→「仍要运行」**。可使用 `Get-FileHash .\ZhongnanGuanjia-windows-5.2.0.exe` 核对校验值。
 - **macOS 安装**：打开 `.dmg` 将 **ZhongnanGuanjia** 拖入「应用程序」后启动。因未经过 Apple 开发者公证，首次打开若提示无法验证开发者，请在 **「系统设置 → 隐私与安全性」** 中点击「仍要打开」；Apple Silicon（M1–M4）Mac 首次运行时如提示安装 Rosetta 2，按系统引导确认即可。
@@ -44,7 +44,7 @@
 | 模块 | 主要能力 |
 | --- | --- |
 | **周视图课表** | 打开即定位当前教学周；支持教务导入、手动增删改、冲突课程并排分列、导出 `.ics` 日历文件 |
-| **打卡与定时** | 多账号状态查询与批量打卡、多时间点定时自动触发、系统托盘常驻与单实例防多开 |
+| **打卡与定时** | 多账号状态查询与批量打卡、多时间点定时自动触发、系统托盘常驻与单实例防多开；Android 端启动自动申请忽略电池优化，并提供各厂商自启动/后台管理入口 |
 | **大物实验** | 浏览器登录拉取全部教学周实验课表与每次实验总成绩/分项成绩（预习、操作、报告），一键合并导入主课表 |
 | **体测成绩** | 学号直连 CSU 课外体育平台（run.csu.edu.cn）：体测总评、各项成绩等级与得分、体测明细、课外锻炼计划成绩（摸底测试等）与跑步证书 |
 | **畅课与课件** | 统一身份认证静默拉取畅课待办；支持按课程批量下载课件到本地文件夹 |

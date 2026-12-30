@@ -14,11 +14,11 @@
         "force": false
     },
     "android": {
-        "versionCode": 138,
-        "versionName": "4.32.0",
-        "url": "https://github.com/kausio/CSU-guanjia/releases/download/v5.2.0/ZhongnanGuanjia-android-4.32.0.apk",
-        "sha256": "4cd6a29a70f8cbe4d7060532e47c6327844c80e3117126368e50e563b0d2de5a",
-        "notes": "1. 新增「体测成绩」查询：学号直连 CSU 课外体育平台（run.csu.edu.cn），查看体测总评、各项成绩等级与得分、体测明细、课外锻炼计划成绩与跑步证书\n2. Windows、macOS、Android 三端同步支持\n3. Android 手机版 4.32.0（versionCode 138）",
+        "versionCode": 139,
+        "versionName": "4.33.0",
+        "url": "https://github.com/kausio/CSU-guanjia/releases/download/v4.33.0/ZhongnanGuanjia-android-4.33.0.apk",
+        "sha256": "491d609e319df468e42436f42b3786d59d7c127ada47e36057198381ea0b611f",
+        "notes": "1. 后台保活增强：App 回到前台若未加入电池优化白名单，自动弹出系统「忽略电池优化」授权框；打开「自动打卡」开关时同样申请\n2. 打卡页诊断区新增「自启动 / 后台管理」入口（vivo/iQOO、小米、华为、荣耀、OPPO、魅族、三星）\n3. Android 手机版 4.33.0（versionCode 139）；Windows / macOS 维持 5.2.0",
         "force": false
     }
 }
