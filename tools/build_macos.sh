@@ -3,7 +3,7 @@ set -euo pipefail
 
 # Build Zhongnan Guanjia for macOS (.dmg with embedded jlink JRE 17)
 # Usage: bash tools/build_macos.sh [version] [arch]
-VERSION="${1:-5.0.1}"
+VERSION="${1:-5.1.0}"
 ARCH="${2:-$(uname -m)}"
 APP_NAME="ZhongnanGuanjia"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
