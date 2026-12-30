@@ -19,7 +19,7 @@ import java.util.Map;
 public final class DesktopApp {
 
     /** 版本号（新增「课程视频」模块：对接 bkwsfw.csu.edu.cn/portal/user-center 获取本学期课程录播并一键观看）。 */
-    public static final String VERSION = "5.1.0";
+    public static final String VERSION = "5.2.0";
 
     private static DesktopPrefs sharedPrefs;
     private static JFrame frame;
@@ -290,6 +290,11 @@ public final class DesktopApp {
         PAGES.put("lab", lab);
         shell.register("学习管理", new Shell.Page("lab", "大物实验", "实验课表、分项成绩与一键导入课表",
                 Ui.Icon.GRID, lab));
+
+        TicePage tice = new TicePage(sharedPrefs);
+        PAGES.put("tice", tice);
+        shell.register("学习管理", new Shell.Page("tice", "体测成绩", "CSU课外体育 · 体测总评、明细、计划成绩与跑步证书查询",
+                Ui.Icon.BOOK, tice));
 
         OnlineCoursePages.ChaoxingPage chaoxing = new OnlineCoursePages.ChaoxingPage(sharedPrefs);
         PAGES.put("chaoxing", chaoxing);

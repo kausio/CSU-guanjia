@@ -1,24 +1,24 @@
 {
-    "windows":  {
-                    "version":  "5.1.0",
-                    "url":  "https://github.com/kausio/CSU-guanjia/releases/download/v5.1.0/ZhongnanGuanjia-windows-5.1.0.exe",
-                    "sha256":  "33f549c660c2af60134bd98daf4d8e7745a49f7152ca7a2fedbe2ec3acaa79e4",
-                    "notes":  "1. 适配 2026-12 学校打卡新协议：状态接口下发的一次性 dkNonce 随 xspadk 回带，按服务器时间 fwqsj 校准生成 dwsj，并附加 accuracy、dwly\n2. 修复旧版提交打卡返回「请刷新页面后重新打卡」的问题\n3. Windows 电脑版 5.1.0",
-                    "force":  false
-                },
-    "macos":  {
-                  "version":  "5.1.0",
-                  "url":  "https://github.com/kausio/CSU-guanjia/releases/download/v5.1.0/ZhongnanGuanjia-macOS-x64-5.1.0.dmg",
-                  "sha256":  "545c22a189b1c289b8f0e3b6a35051d775155111655b98efa591031bd8440a42",
-                  "notes":  "1. 适配 2026-12 学校打卡新协议：状态接口下发的一次性 dkNonce 随 xspadk 回带，按服务器时间 fwqsj 校准生成 dwsj，并附加 accuracy、dwly\n2. 修复旧版提交打卡返回「请刷新页面后重新打卡」的问题\n3. macOS 桌面版 5.1.0（Intel x64；Apple Silicon 可通过 Rosetta 2 运行）",
-                  "force":  false
-              },
-    "android":  {
-                    "versionCode":  137,
-                    "versionName":  "4.31.0",
-                    "url":  "https://github.com/kausio/CSU-guanjia/releases/download/v5.1.0/ZhongnanGuanjia-android-4.31.0.apk",
-                    "sha256":  "1e374665c61c4e9140861da1f674efa661a5fa83ed725800aafe23b51ce2015c",
-                    "notes":  "1. 适配 2026-12 学校打卡新协议：状态接口下发的一次性 dkNonce 随 xspadk 回带，按服务器时间 fwqsj 校准生成 dwsj，并附加 accuracy、dwly\n2. 修复旧版提交打卡返回「请刷新页面后重新打卡」的问题\n3. Android 手机版 4.31.0（versionCode 137）",
-                    "force":  false
-                }
+    "windows": {
+        "version": "5.2.0",
+        "url": "https://github.com/kausio/CSU-guanjia/releases/download/v5.2.0/ZhongnanGuanjia-windows-5.2.0.exe",
+        "sha256": "695b549fb5eb131fb108ca87c3b08a2fd6cfeba9b89b3d1a02fdf4b640ac27eb",
+        "notes": "1. 新增「体测成绩」查询：学号直连 CSU 课外体育平台（run.csu.edu.cn），查看体测总评、各项成绩等级与得分、体测明细、课外锻炼计划成绩与跑步证书\n2. Windows、macOS、Android 三端同步支持\n3. Windows 电脑版 5.2.0",
+        "force": false
+    },
+    "macos": {
+        "version": "5.2.0",
+        "url": "https://github.com/kausio/CSU-guanjia/releases/download/v5.2.0/ZhongnanGuanjia-macOS-x64-5.2.0.dmg",
+        "sha256": "__MACOS_SHA256__",
+        "notes": "1. 新增「体测成绩」查询：学号直连 CSU 课外体育平台（run.csu.edu.cn），查看体测总评、各项成绩等级与得分、体测明细、课外锻炼计划成绩与跑步证书\n2. Windows、macOS、Android 三端同步支持\n3. macOS 桌面版 5.2.0（Intel x64；Apple Silicon 可通过 Rosetta 2 运行）",
+        "force": false
+    },
+    "android": {
+        "versionCode": 138,
+        "versionName": "4.32.0",
+        "url": "https://github.com/kausio/CSU-guanjia/releases/download/v5.2.0/ZhongnanGuanjia-android-4.32.0.apk",
+        "sha256": "4cd6a29a70f8cbe4d7060532e47c6327844c80e3117126368e50e563b0d2de5a",
+        "notes": "1. 新增「体测成绩」查询：学号直连 CSU 课外体育平台（run.csu.edu.cn），查看体测总评、各项成绩等级与得分、体测明细、课外锻炼计划成绩与跑步证书\n2. Windows、macOS、Android 三端同步支持\n3. Android 手机版 4.32.0（versionCode 138）",
+        "force": false
+    }
 }
